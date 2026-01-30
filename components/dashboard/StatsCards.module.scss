@@ -1,0 +1,61 @@
+.statsRow {
+  margin-bottom: 32px;
+  gap: 20px;
+
+  :global(.ant-col) {
+    :global(.ant-card) {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #0066ff, #00aa44);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0, 102, 255, 0.3);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+        &::before {
+          opacity: 1;
+        }
+      }
+
+      :global(.ant-statistic) {
+        :global(.ant-statistic-title) {
+          color: rgba(0, 0, 0, 0.65);
+          font-size: 13px;
+          font-weight: 500;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          margin-bottom: 12px;
+        }
+
+        :global(.ant-statistic-content) {
+          color: rgba(0, 0, 0, 0.85);
+          font-size: 28px;
+          font-weight: 700;
+          line-height: 1.2;
+
+          :global(.ant-statistic-content-prefix) {
+            margin-right: 8px;
+            font-size: 24px;
+          }
+        }
+      }
+    }
+  }
+}

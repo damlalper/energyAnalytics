@@ -1,0 +1,39 @@
+.chartCard {
+  height: 100%;
+
+  :global(.ant-card-body) {
+    padding: 24px;
+  }
+}
+
+.svg {
+  width: 100%;
+  height: 400px;
+  display: block;
+  background: transparent;
+}
+
+.tooltip {
+  position: absolute;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1000;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  .tooltipContent {
+    line-height: 1.6;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
