@@ -1,0 +1,225 @@
+.indicatorsContainer {
+  margin-bottom: 24px;
+}
+
+.indicatorCard {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  height: 100%;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  :global(.ant-card-head) {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+
+    :global(.ant-card-head-title) {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.indicator {
+  text-align: center;
+  padding: 16px;
+  background: var(--hover-bg);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  height: 100%;
+
+  &:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+  }
+}
+
+.indicatorIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.liveDot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  background: #52c41a;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.7);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(82, 196, 26, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0);
+  }
+}
+
+.indicatorLabel {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.indicatorValue {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.statusTag {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.loadBar {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.loadBarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.loadPercentage {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.loadBarTrack {
+  height: 12px;
+  background: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loadBarFill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease, background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.loadBarPulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.alertsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.alertItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: var(--hover-bg);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--border-color);
+  }
+}
+
+.alertBadge {
+  margin-top: 4px;
+}
+
+.alertMessage {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.quickStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.quickStat {
+  text-align: center;
+  padding: 12px;
+  background: var(--hover-bg);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--border-color);
+    transform: scale(1.05);
+  }
+}
+
+.quickStatLabel {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.quickStatValue {
+  display: block;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .quickStats {
+    grid-template-columns: 1fr;
+  }
+}

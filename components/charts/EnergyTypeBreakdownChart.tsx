@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Column } from '@ant-design/charts';
 import { Card, Spin } from 'antd';
 import { EnergyBreakdown } from '@/types/energy';
+import { useChartTheme } from '@/hooks/useChartTheme';
 import styles from './Charts.module.scss';
 
 interface EnergyTypeBreakdownChartProps {
@@ -17,6 +18,8 @@ export default function EnergyTypeBreakdownChart({
   loading = false,
   title = 'Energy Production by Type',
 }: EnergyTypeBreakdownChartProps) {
+  const { textPrimary, textSecondary, borderColor } = useChartTheme();
+
   const chartData = useMemo(() => {
     return data.map(item => ({
       type: item.energyType.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
@@ -45,7 +48,7 @@ export default function EnergyTypeBreakdownChart({
     label: {
       position: 'top' as const,
       style: {
-        fill: 'rgba(0, 0, 0, 0.85)',
+        fill: textPrimary,
         fontSize: 12,
       },
       formatter: (datum: any) => {
@@ -56,37 +59,37 @@ export default function EnergyTypeBreakdownChart({
     xAxis: {
       label: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.65)',
+          fill: textSecondary,
         },
         autoRotate: false,
         autoHide: true,
       },
       line: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
       tickLine: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
     },
     yAxis: {
       label: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.65)',
+          fill: textSecondary,
         },
         formatter: (text: string) => `${parseFloat(text).toLocaleString()} MWh`,
       },
       line: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
       tickLine: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
     },
@@ -105,7 +108,7 @@ export default function EnergyTypeBreakdownChart({
         duration: 1000,
       },
     },
-  }), [chartData]);
+  }), [chartData, textPrimary, textSecondary, borderColor]);
 
   if (loading || !data || data.length === 0) {
     return (

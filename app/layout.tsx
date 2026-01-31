@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ConfigProvider } from "antd";
+import Providers from "./Providers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,42 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <ConfigProvider
-          theme={{
-            token: {
-              colorPrimary: '#0066ff',
-              borderRadius: 12,
-              colorBgContainer: '#ffffff',
-              colorText: 'rgba(0, 0, 0, 0.85)',
-              colorTextSecondary: 'rgba(0, 0, 0, 0.65)',
-              colorBorder: 'rgba(0, 0, 0, 0.15)',
-              colorBorderSecondary: 'rgba(0, 0, 0, 0.1)',
-            },
-            components: {
-              Card: {
-                colorBgContainer: '#ffffff',
-                colorBorderSecondary: 'rgba(0, 0, 0, 0.1)',
-              },
-              Select: {
-                colorBgContainer: '#ffffff',
-                colorBorder: 'rgba(0, 0, 0, 0.15)',
-                colorText: 'rgba(0, 0, 0, 0.85)',
-              },
-              DatePicker: {
-                colorBgContainer: '#ffffff',
-                colorBorder: 'rgba(0, 0, 0, 0.15)',
-                colorText: 'rgba(0, 0, 0, 0.85)',
-              },
-              Button: {
-                borderRadius: 8,
-              },
-            },
-          }}
-        >
+        <Providers>
           {children}
-        </ConfigProvider>
+        </Providers>
       </body>
     </html>
   );

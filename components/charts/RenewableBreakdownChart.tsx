@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Pie } from '@ant-design/charts';
 import { Card, Spin } from 'antd';
 import { TimeSeriesData } from '@/types/energy';
+import { useChartTheme } from '@/hooks/useChartTheme';
 import styles from './Charts.module.scss';
 
 interface RenewableBreakdownChartProps {
@@ -17,6 +18,8 @@ export default function RenewableBreakdownChart({
   loading = false,
   title = 'Renewable vs Non-Renewable Energy',
 }: RenewableBreakdownChartProps) {
+  const { textPrimary } = useChartTheme();
+
   const chartData = useMemo(() => {
     const totalRenewable = data.reduce((sum, d) => sum + d.renewable, 0);
     const totalNonRenewable = data.reduce((sum, d) => sum + d.nonRenewable, 0);
@@ -46,7 +49,7 @@ export default function RenewableBreakdownChart({
       position: 'bottom' as const,
       itemName: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.85)',
+          fill: textPrimary,
         },
       },
     },
@@ -77,7 +80,7 @@ export default function RenewableBreakdownChart({
         duration: 1000,
       },
     },
-  }), [chartData]);
+  }), [chartData, textPrimary]);
 
   if (loading || !data || data.length === 0) {
     return (

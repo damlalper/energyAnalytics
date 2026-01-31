@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useMemo, useCallback } from 'react';
-import { Layout, Row, Col, Spin, Alert } from 'antd';
+import { Layout, Row, Col, Spin } from 'antd';
 import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 import EnergyFilters from '@/components/filters/EnergyFilters';
 import EnergyMap from '@/components/map/EnergyMap';
 import TimeSeriesChart from '@/components/charts/TimeSeriesChart';
@@ -11,6 +12,9 @@ import EnergyTypeBreakdownChart from '@/components/charts/EnergyTypeBreakdownCha
 import PeakHoursChart from '@/components/charts/PeakHoursChart';
 import D3CustomChart from '@/components/charts/D3CustomChart';
 import StatsCards from '@/components/dashboard/StatsCards';
+import MetricsOverview from '@/components/dashboard/MetricsOverview';
+import TrendComparison from '@/components/dashboard/TrendComparison';
+import LiveIndicators from '@/components/dashboard/LiveIndicators';
 import { useRegionData } from '@/hooks/useRegionData';
 import { useAggregatedData } from '@/hooks/useAggregatedData';
 import { useTimeSeriesData } from '@/hooks/useTimeSeriesData';
@@ -89,6 +93,16 @@ export default function Home() {
             loading={aggregatedLoading}
           />
 
+          <LiveIndicators />
+
+          <MetricsOverview
+            efficiency={87.5}
+            costPerMWh={45.32}
+            gridStability={96.8}
+            carbonSaved={12450.5}
+            loading={aggregatedLoading}
+          />
+
           {isLoading && !regionData.length ? (
             <div className={styles.loading}>
               <Spin size="large" />
@@ -140,10 +154,13 @@ export default function Home() {
                   />
                 </Col>
               </Row>
+
+              <TrendComparison />
             </>
           )}
         </div>
       </Content>
+      <Footer />
     </Layout>
   );
 }

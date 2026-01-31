@@ -1,5 +1,6 @@
 :root {
-  --background: #ffffff;
+  /* Light Theme */
+  --background: #f5f7fa;
   --foreground: #1a1a1a;
   --primary: #0066ff;
   --secondary: #00aa44;
@@ -10,6 +11,39 @@
   --energy-yellow: #ffa500;
   --card-bg: #ffffff;
   --card-border: rgba(0, 0, 0, 0.1);
+  --text-primary: rgba(0, 0, 0, 0.88);
+  --text-secondary: rgba(0, 0, 0, 0.65);
+  --text-tertiary: rgba(0, 0, 0, 0.45);
+  --border-color: rgba(0, 0, 0, 0.15);
+  --hover-bg: rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --header-bg: linear-gradient(135deg, #0066ff 0%, #0044cc 100%);
+}
+
+[data-theme='dark'] {
+  /* Dark Theme */
+  --background: #0a0e1a;
+  --foreground: #e8eaed;
+  --primary: #4d94ff;
+  --secondary: #52c41a;
+  --accent: #ff8563;
+  --energy-blue: #4d94ff;
+  --energy-green: #52c41a;
+  --energy-orange: #ff8563;
+  --energy-yellow: #ffc53d;
+  --card-bg: #141824;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.70);
+  --text-tertiary: rgba(255, 255, 255, 0.50);
+  --border-color: rgba(255, 255, 255, 0.15);
+  --hover-bg: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --header-bg: linear-gradient(135deg, #1a2332 0%, #0f1419 100%);
 }
 
 * {
@@ -18,16 +52,31 @@
   margin: 0;
 }
 
-html,
-body {
+/* Smooth theme transitions */
+*,
+*::before,
+*::after {
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              fill 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  will-change: color-scheme;
   max-width: 100vw;
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: #f5f7fa;
+  will-change: background-color, color;
+  max-width: 100vw;
+  overflow-x: hidden;
+  color: var(--text-primary);
+  background: var(--background);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -43,80 +92,119 @@ a {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f0f0;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c0c0c0;
-  border-radius: 4px;
+  background: var(--border-color);
+  border-radius: 5px;
+  transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a0a0a0;
+  background: var(--text-tertiary);
 }
 
-/* Ant Design Charts light theme overrides */
+/* Ant Design Charts theme overrides */
 .g2-html-annotation,
 .g2-html-annotation text,
 .g2-axis-label,
 .g2-axis-line-label,
 .g2-label,
 .g2-legend-list-item,
-.g2-legend-list-item-text {
-  fill: rgba(0, 0, 0, 0.85) !important;
-  color: rgba(0, 0, 0, 0.85) !important;
+.g2-legend-list-item-text,
+.g2-legend-item-name,
+.g2-guide-html text,
+text[class*="g2-"],
+svg text,
+svg line,
+svg path {
+  fill: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+  transition: fill 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.g2-tooltip {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1px solid rgba(0, 0, 0, 0.15) !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+/* Axis styling */
+.g2-axis-line,
+.g2-axis-tick-line,
+line[class*="g2-axis"] {
+  stroke: var(--border-color) !important;
+}
+
+.g2-axis-label text,
+.g2-axis text {
+  fill: var(--text-secondary) !important;
+}
+
+/* Tooltip styling */
+.g2-tooltip,
+.g2-tooltip-container {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(10px);
 }
 
 .g2-tooltip-title,
 .g2-tooltip-list-item-name,
-.g2-tooltip-list-item-value {
-  color: rgba(0, 0, 0, 0.85) !important;
+.g2-tooltip-list-item-value,
+.g2-tooltip-name,
+.g2-tooltip-value,
+.g2-tooltip-list-item,
+.g2-tooltip-marker + span {
+  color: var(--text-primary) !important;
 }
 
-/* Ant Design Select Dropdown light theme */
+/* Grid lines */
+.g2-grid-line line,
+line[class*="g2-grid"] {
+  stroke: var(--border-color) !important;
+  opacity: 0.3;
+}
+
+/* Ant Design Select Dropdown */
 .ant-select-dropdown {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.15) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(10px);
 }
 
 .ant-select-item {
-  color: rgba(0, 0, 0, 0.85) !important;
+  color: var(--text-primary) !important;
   background: transparent !important;
+  transition: all 0.2s ease;
 }
 
 .ant-select-item:hover {
-  background: rgba(0, 0, 0, 0.04) !important;
+  background: var(--hover-bg) !important;
 }
 
 .ant-select-item-option-selected {
-  background: rgba(0, 102, 255, 0.1) !important;
-  color: #0066ff !important;
+  background: color-mix(in srgb, var(--primary) 15%, transparent) !important;
+  color: var(--primary) !important;
 }
 
 .ant-select-item-option-content {
-  color: rgba(0, 0, 0, 0.85) !important;
+  color: var(--text-primary) !important;
 }
 
-/* Ant Design DatePicker Dropdown light theme */
+/* Ant Design DatePicker Dropdown */
 .ant-picker-dropdown {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.15) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(10px);
 }
 
 .ant-picker-panel {
@@ -126,32 +214,160 @@ a {
 .ant-picker-header,
 .ant-picker-body,
 .ant-picker-footer {
-  border-color: rgba(0, 0, 0, 0.1) !important;
+  border-color: var(--border-color) !important;
 }
 
 .ant-picker-header-view button,
 .ant-picker-year-btn,
 .ant-picker-month-btn,
 .ant-picker-day-btn {
-  color: rgba(0, 0, 0, 0.85) !important;
+  color: var(--text-primary) !important;
 }
 
 .ant-picker-header-view button:hover,
 .ant-picker-year-btn:hover,
 .ant-picker-month-btn:hover,
 .ant-picker-day-btn:hover {
-  color: #0066ff !important;
+  color: var(--primary) !important;
 }
 
 .ant-picker-cell {
-  color: rgba(0, 0, 0, 0.65) !important;
+  color: var(--text-secondary) !important;
 }
 
 .ant-picker-cell-selected .ant-picker-cell-inner {
-  background: #0066ff !important;
+  background: var(--primary) !important;
   color: #ffffff !important;
 }
 
 .ant-picker-cell:hover .ant-picker-cell-inner {
-  background: rgba(0, 102, 255, 0.1) !important;
+  background: color-mix(in srgb, var(--primary) 15%, transparent) !important;
+}
+
+/* Modern glassmorphism effects */
+.ant-card,
+.ant-statistic,
+.ant-select-dropdown,
+.ant-picker-dropdown {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Enhanced card animations */
+.ant-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Stagger animation for rows */
+.ant-row > .ant-col:nth-child(1) .ant-card {
+  animation-delay: 0.05s;
+}
+
+.ant-row > .ant-col:nth-child(2) .ant-card {
+  animation-delay: 0.1s;
+}
+
+.ant-row > .ant-col:nth-child(3) .ant-card {
+  animation-delay: 0.15s;
+}
+
+.ant-row > .ant-col:nth-child(4) .ant-card {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Shimmer effect for loading cards */
+.ant-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--background) 25%,
+    var(--hover-bg) 50%,
+    var(--background) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Focus states for better accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Selection styling */
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: var(--text-primary);
+}
+
+/* Modern button hover effects */
+.ant-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ant-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ant-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Improved dropdown animations */
+.ant-select-dropdown,
+.ant-picker-dropdown {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

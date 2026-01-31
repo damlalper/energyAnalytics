@@ -1,0 +1,83 @@
+.metricsContainer {
+  margin-bottom: 24px;
+}
+
+.metricCard {
+  height: 100%;
+  text-align: center;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md) !important;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  :global(.ant-card-body) {
+    padding: 0;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  .icon {
+    font-size: 20px;
+  }
+}
+
+.cardFooter {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:global(.ant-progress) {
+  :global(.ant-progress-text) {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+  }
+}
+
+:global(.ant-statistic) {
+  :global(.ant-statistic-content) {
+    color: var(--text-primary);
+  }
+}

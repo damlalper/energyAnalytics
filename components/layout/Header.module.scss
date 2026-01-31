@@ -3,34 +3,47 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  background: linear-gradient(135deg, #0066ff 0%, #0044cc 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   height: 72px;
   line-height: 72px;
   position: sticky;
   top: 0;
   z-index: 1000;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
 
   .logo {
     display: flex;
     align-items: center;
     gap: 16px;
-    color: white;
     font-size: 28px;
     font-weight: 800;
     letter-spacing: -0.5px;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
 
     .logoIcon {
       font-size: 36px;
       color: #ffd700;
-      filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
+      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+      animation: pulse 2s ease-in-out infinite;
     }
 
     .logoText {
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    line-height: 72px;
   }
 
   .tagline {
@@ -38,6 +51,25 @@
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.5px;
+    line-height: 72px;
+  }
+
+  .themeToggle {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      transform: rotate(180deg);
+      color: #ffd700 !important;
+    }
   }
 
   @media (max-width: 768px) {
@@ -57,5 +89,18 @@
     .tagline {
       display: none;
     }
+
+    .actions {
+      line-height: 64px;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.9));
   }
 }

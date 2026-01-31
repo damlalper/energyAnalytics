@@ -36,9 +36,15 @@ export default function D3CustomChart({
     const svg = d3.select(svgRef.current);
     const tooltip = d3.select(tooltipRef.current);
     svg.selectAll('*').remove();
-    
+
     // Set SVG background
     svg.style('background', 'transparent');
+
+    // Get CSS variables for theming
+    const computedStyle = getComputedStyle(document.documentElement);
+    const textPrimary = computedStyle.getPropertyValue('--text-primary').trim() || 'rgba(0, 0, 0, 0.88)';
+    const textSecondary = computedStyle.getPropertyValue('--text-secondary').trim() || 'rgba(0, 0, 0, 0.65)';
+    const borderColor = computedStyle.getPropertyValue('--border-color').trim() || 'rgba(0, 0, 0, 0.15)';
 
     const margin = { top: 20, right: 80, bottom: 60, left: 80 };
     const width = svgRef.current.clientWidth - margin.left - margin.right;
@@ -69,7 +75,7 @@ export default function D3CustomChart({
       .call(xAxis)
       .selectAll('text')
       .style('text-anchor', 'end')
-      .style('fill', 'rgba(0, 0, 0, 0.65)')
+      .style('fill', textSecondary)
       .style('font-size', '11px')
       .attr('dx', '-.8em')
       .attr('dy', '.15em')
@@ -78,15 +84,15 @@ export default function D3CustomChart({
     g.append('g')
       .call(yAxis)
       .selectAll('text')
-      .style('fill', 'rgba(0, 0, 0, 0.65)')
+      .style('fill', textSecondary)
       .style('font-size', '11px');
 
     // Style axis lines and ticks
     g.selectAll('.domain, .tick line')
-      .style('stroke', 'rgba(0, 0, 0, 0.15)');
+      .style('stroke', borderColor);
 
     g.selectAll('.tick text')
-      .style('fill', 'rgba(0, 0, 0, 0.65)');
+      .style('fill', textSecondary);
 
     // Add axis labels
     g.append('text')
@@ -95,14 +101,14 @@ export default function D3CustomChart({
       .attr('x', 0 - height / 2)
       .attr('dy', '1em')
       .style('text-anchor', 'middle')
-      .style('fill', 'rgba(0, 0, 0, 0.85)')
+      .style('fill', textPrimary)
       .style('font-size', '12px')
       .text('Energy (MWh)');
 
     g.append('text')
       .attr('transform', `translate(${width / 2}, ${height + margin.bottom - 10})`)
       .style('text-anchor', 'middle')
-      .style('fill', 'rgba(0, 0, 0, 0.85)')
+      .style('fill', textPrimary)
       .style('font-size', '12px')
       .text('Time');
 
@@ -209,7 +215,7 @@ export default function D3CustomChart({
         .attr('x', 25)
         .attr('y', 0)
         .attr('dy', '0.35em')
-        .style('fill', 'rgba(0, 0, 0, 0.85)')
+        .style('fill', textPrimary)
         .style('font-size', '12px')
         .text(item.label);
     });

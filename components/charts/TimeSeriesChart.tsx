@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Line } from '@ant-design/charts';
 import { Card, Spin } from 'antd';
 import { TimeSeriesData } from '@/types/energy';
+import { useChartTheme } from '@/hooks/useChartTheme';
 import styles from './Charts.module.scss';
 
 interface TimeSeriesChartProps {
@@ -17,6 +18,8 @@ export default function TimeSeriesChart({
   loading = false,
   title = 'Energy Production & Consumption Over Time',
 }: TimeSeriesChartProps) {
+  const { textPrimary, borderColor } = useChartTheme();
+
   const chartData = useMemo(() => {
     return data.flatMap(point => [
       {
@@ -42,15 +45,12 @@ export default function TimeSeriesChart({
       size: 3,
       shape: 'circle',
     },
-    legend: {
-      position: 'top' as const,
-    },
     color: ['#00d4ff', '#ff6b35'],
     xAxis: {
       type: 'time' as const,
       label: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.65)',
+          fill: textPrimary,
         },
         formatter: (text: string) => {
           const date = new Date(text);
@@ -59,30 +59,30 @@ export default function TimeSeriesChart({
       },
       line: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
       tickLine: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
     },
     yAxis: {
       label: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.65)',
+          fill: textPrimary,
         },
         formatter: (text: string) => `${parseFloat(text).toLocaleString()} MWh`,
       },
       line: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
       tickLine: {
         style: {
-          stroke: 'rgba(0, 0, 0, 0.15)',
+          stroke: borderColor,
         },
       },
     },
@@ -90,7 +90,7 @@ export default function TimeSeriesChart({
       position: 'top' as const,
       itemName: {
         style: {
-          fill: 'rgba(0, 0, 0, 0.85)',
+          fill: textPrimary,
         },
       },
     },
@@ -106,7 +106,7 @@ export default function TimeSeriesChart({
         duration: 1000,
       },
     },
-  }), [chartData]);
+  }), [chartData, textPrimary, borderColor]);
 
   return (
     <Card title={title} className={styles.chartCard}>

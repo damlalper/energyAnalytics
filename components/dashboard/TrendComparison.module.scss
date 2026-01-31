@@ -1,0 +1,125 @@
+.trendContainer {
+  margin-bottom: 24px;
+}
+
+.trendCard {
+  height: 100%;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  :global(.ant-card-head) {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+
+    :global(.ant-card-head-title) {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+
+  :global(.ant-card-body) {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+}
+
+.trendsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.trendItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--hover-bg);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--border-color);
+    transform: translateX(4px);
+  }
+}
+
+.trendLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.trendValue {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.trendBar {
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.trendBarFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  animation: fillBar 1s ease-out;
+}
+
+@keyframes fillBar {
+  from {
+    width: 0;
+  }
+}
+
+.timelineItem {
+  padding: 4px 0;
+}
+
+.timelineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+
+  strong {
+    font-size: 14px;
+  }
+}
+
+.timeBadge {
+  :global(.ant-badge-status-text) {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+}
+
+.timelineDescription {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:global(.ant-timeline) {
+  :global(.ant-timeline-item-content) {
+    color: var(--text-primary);
+  }
+}
