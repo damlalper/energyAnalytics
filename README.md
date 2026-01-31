@@ -8,6 +8,8 @@
 ![Ant Design](https://img.shields.io/badge/Ant%20Design-6.2.2-0170FE?style=for-the-badge&logo=ant-design)
 ![Mapbox](https://img.shields.io/badge/Mapbox-3.18.1-000000?style=for-the-badge&logo=mapbox)
 ![D3.js](https://img.shields.io/badge/D3.js-7.9.0-F9A03C?style=for-the-badge&logo=d3.js)
+![Jest](https://img.shields.io/badge/Jest-30.2.0-C21325?style=for-the-badge&logo=jest)
+![Testing Library](https://img.shields.io/badge/Testing%20Library-16.3.2-E33332?style=for-the-badge&logo=testing-library)
 
 **Production-grade frontend analytics dashboard for visualizing large-scale energy production and consumption data across the United States**
 
@@ -26,9 +28,13 @@ GridPulse is a comprehensive, production-ready frontend analytics dashboard desi
 - 🗺️ **Interactive Geospatial Visualization** with Mapbox GL JS
 - 📊 **Advanced Data Visualization** using D3.js and Ant Design Charts
 - ⚡ **High Performance** optimized for 100k+ data records
-- 🎨 **Modern UI/UX** with responsive design and light theme
+- 🎨 **Modern UI/UX** with responsive design, dark/light theme toggle
 - 🔄 **Dual API Architecture** (REST + GraphQL)
+- 🧪 **Unit & E2E Testing** with Jest and React Testing Library
+- ♿ **Accessibility** (a11y) with ARIA labels and keyboard navigation
+- 🛡️ **Error Handling** with Error Boundaries and user-friendly fallbacks
 - 🚀 **Production-Ready** codebase with TypeScript and best practices
+- 📦 **CI/CD Pipeline** with GitHub Actions for automated testing and deployment
 
 ---
 
@@ -229,11 +235,20 @@ npm start
 - Static asset optimization
 - Performance optimizations applied
 
-### Code Quality
+### Code Quality & Testing
 
 ```bash
 # Run ESLint
 npm run lint
+
+# Run unit tests in watch mode
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in CI mode
+npm run test:ci
 ```
 
 ---
